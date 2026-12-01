@@ -1,0 +1,29 @@
+extends ../layout
+
+block content
+  .page.page--narrow
+    h1.h1= item ? 'Edit menu item' : 'Add menu item'
+    .panel
+      - var action = item ? `/admin/items/${item.item_id}` : '/admin/items'
+      form.form(action=action method="post")
+        label.field
+          span.field__label Name
+          input.input(type="text" name="name" value=(item ? item.name : '') required)
+        label.field
+          span.field__label Description
+          input.input(type="text" name="description" value=(item ? item.description : '') required)
+        .grid2
+          label.field
+            span.field__label Category
+            select.input(name="category_id" required)
+              each c in categories
+                option(value=c.category_id selected=(item && item.category_id===c.category_id))= c.name
+          label.field
+            span.field__label Price (£)
+            input.input(type="number" step="0.01" min="0" name="price" value=(item ? item.price : '') required)
+        label.check
+          input(type="checkbox" name="is_available" value="1" checked=(item ? item.is_available===1 : true))
+          span Available now
+        .form__row
+          button.btn.btn--primary(type="submit")= item ? 'Save changes' : 'Create item'
+          a.btn.btn--outline(href="/admin") Cancel

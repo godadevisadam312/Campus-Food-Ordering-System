@@ -1,0 +1,27 @@
+extends ../layout
+
+block content
+  .page
+    h1.h1 Order queue
+    p.muted Update each order as it moves through preparation.
+    if orders.length
+      .queue
+        each o in orders
+          .queuecard
+            .queuecard__head
+              div
+                strong Order ##{o.order_ref}
+                span.muted.small  ·  #{o.full_name}
+              span.statusbadge(class=`statusbadge--${o.status}`)= o.status
+            .queuecard__meta
+              span.muted.small #{o.item_count} items
+              span.muted.small Pick-up #{o.pickup_slot}
+              span.price= money(o.total)
+            form.queuecard__actions(action=`/staff/orders/${o.order_id}/status` method="post")
+              button.btn.btn--ghost.btn--sm(type="submit" name="status" value="received") Received
+              button.btn.btn--ghost.btn--sm(type="submit" name="status" value="preparing") Preparing
+              button.btn.btn--ghost.btn--sm(type="submit" name="status" value="ready") Ready
+              button.btn.btn--primary.btn--sm(type="submit" name="status" value="collected") Collected
+    else
+      .empty
+        p No active orders in the queue.

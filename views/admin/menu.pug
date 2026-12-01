@@ -1,0 +1,41 @@
+extends ../layout
+
+block content
+  .page
+    .page__head
+      h1.h1 Manage menu
+      a.btn.btn--primary(href="/admin/items/new") Add menu item
+    if notice
+      .alert.alert--error= notice
+    .tablecard
+      table.table
+        thead
+          tr
+            th Item
+            th Category
+            th Price
+            th Status
+            th.table__actions Actions
+        tbody
+          each item in items
+            tr
+              td
+                strong= item.name
+                p.muted.small= item.description
+              td= item.category
+              td= money(item.price)
+              td
+                if item.is_available
+                  span.badge.badge--ok
+                    span.dot
+                    | Available
+                else
+                  span.badge.badge--out
+                    span.dot
+                    | Sold out
+              td.table__actions
+                form.inline(action=`/admin/items/${item.item_id}/toggle` method="post")
+                  button.linkbtn(type="submit")= item.is_available ? 'Set sold out' : 'Set available'
+                a.linkbtn(href=`/admin/items/${item.item_id}/edit`) Edit
+                form.inline(action=`/admin/items/${item.item_id}/delete` method="post" onsubmit="return confirm('Delete this item?');")
+                  button.linkbtn.linkbtn--danger(type="submit") Delete
