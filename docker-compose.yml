@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: campuseats-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: campuseats
+      MYSQL_USER: campus
+      MYSQL_PASSWORD: campuspass
+    ports:
+      - "3307:3306"
+    volumes:
+      # The database design and the seed data are provided separately and
+      # loaded automatically the first time the database container starts.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    container_name: campuseats-app
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: campus
+      DB_PASSWORD: campuspass
+      DB_NAME: campuseats
+      SESSION_SECRET: docker-session-secret
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
