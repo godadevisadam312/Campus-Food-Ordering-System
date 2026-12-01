@@ -1,0 +1,77 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Welcome back · CampusEats
+    link(rel="stylesheet" href="/css/style.css")
+  body.login-body
+    .login
+      .login__brand
+        .login__brandtop
+          span.brand__logo.brand__logo--light
+            svg(viewBox="0 0 24 24" width="22" height="22")
+              rect(x="5" y="6" width="14" height="2.6" rx="1.3" fill="currentColor")
+              rect(x="5" y="11" width="14" height="2.6" rx="1.3" fill="currentColor")
+              rect(x="5" y="16" width="14" height="2.6" rx="1.3" fill="currentColor")
+          span.brand__name.brand__name--light CampusEats
+        .login__hero
+          h1.login__title Skip the queue.
+            br
+            | Order ahead on campus.
+          p.login__sub Browse outlet menus, pre-order between classes, and collect your food at a time that suits you.
+          ul.login__list
+            li
+              span.tick
+                svg(viewBox="0 0 24 24" width="13" height="13")
+                  path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+              span Real-time menu availability
+            li
+              span.tick
+                svg(viewBox="0 0 24 24" width="13" height="13")
+                  path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+              span Choose your own pick-up slot
+            li
+              span.tick
+                svg(viewBox="0 0 24 24" width="13" height="13")
+                  path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+              span Get notified the moment it is ready
+        p.login__foot Software Development 2 · Sprint 4 Final
+      .login__panel
+        .login__card
+          h2.login__welcome Welcome back
+          p.muted Sign in to place and track your orders.
+          .tabs
+            a.tab(href="/login" class=(mode==='login' ? 'tab--active' : '')) Log in
+            a.tab(href="/login?mode=register" class=(mode==='register' ? 'tab--active' : '')) Register
+          if error
+            .alert.alert--error= error
+          if mode==='register'
+            form.form(action="/register" method="post")
+              label.field
+                span.field__label Full name
+                input.input(type="text" name="full_name" placeholder="Jordan Smith" required)
+              label.field
+                span.field__label Email address
+                input.input(type="email" name="email" placeholder="you@university.ac.uk" required)
+              label.field
+                span.field__label Password
+                input.input(type="password" name="password" placeholder="Choose a password" required)
+              label.field
+                span.field__label Account type
+                select.input(name="role")
+                  option(value="student" selected) Student
+                  option(value="staff") Staff
+              button.btn.btn--primary.btn--block(type="submit") Create account
+          else
+            form.form(action="/login" method="post")
+              label.field
+                span.field__label Email address
+                input.input(type="email" name="email" placeholder="you@university.ac.uk" value="aisha.khan@university.ac.uk" required)
+              label.field
+                span.field__label Password
+                input.input(type="password" name="password" placeholder="Your password" value="password123" required)
+              button.btn.btn--primary.btn--block(type="submit") Sign in
+          .notice
+            strong Demo accounts
+            span  Student aisha.khan@university.ac.uk / password123. Staff david.okoro@university.ac.uk / staff123. Admin admin@university.ac.uk / admin123.
