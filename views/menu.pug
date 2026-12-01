@@ -1,0 +1,74 @@
+extends layout
+
+block content
+  .page
+    .page__head
+      h1.h1 Browse Menu
+      .select
+        span Outlet: Main Campus Café
+        svg(viewBox="0 0 24 24" width="16" height="16")
+          path(d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round")
+    .menu
+      aside.menu__side
+        h3.side__title Categories
+        ul.catlist
+          li
+            a(href="/menu" class=(!activeCat ? 'cat cat--active' : 'cat')) All items
+          each c in categories
+            li
+              a(href=`/menu?cat=${c.category_id}` class=(activeCat===c.category_id ? 'cat cat--active' : 'cat'))= c.name
+        h3.side__title.side__title--mt Availability
+        - var availHref = availOnly ? (activeCat ? `/menu?cat=${activeCat}` : '/menu') : (activeCat ? `/menu?cat=${activeCat}&avail=1` : '/menu?avail=1')
+        a.availrow(href=availHref)
+          span.checkbox(class=(availOnly ? 'checkbox--on' : ''))
+            if availOnly
+              svg(viewBox="0 0 24 24" width="13" height="13")
+                path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+          span Available now only
+      section.menu__grid
+        - var emojiFor = { 'Grilled Chicken Rice Bowl':'🍛', 'Halloumi & Veg Wrap':'🌯', 'Margherita Pizza Slice':'🍕', 'Beef Lasagne':'🍝', 'Fresh Orange Juice':'🧃', 'Chocolate Brownie':'🍫', 'Sea Salt Crisps':'🥔', 'Veggie Samosa':'🥟', 'Flat White':'☕', 'Fruit & Nut Flapjack':'🍪' }
+        if items.length
+          each item in items
+            article.card(class=(item.is_available ? '' : 'card--out'))
+              .card__thumb.card__thumb--emoji= emojiFor[item.name] || '🍽️'
+              .card__body
+                h3.card__name= item.name
+                p.card__desc= item.description
+                if item.is_available
+                  span.badge.badge--ok
+                    span.dot
+                    | Available
+                else
+                  span.badge.badge--out
+                    span.dot
+                    | Sold out
+                .card__foot
+                  span.price= money(item.price)
+                  if item.is_available
+                    a.btn.btn--primary.btn--sm(href=`/cart/add/${item.item_id}`) Add +
+                  else
+                    a.btn.btn--ghost.btn--sm(href="#") Notify me
+        else
+          p.muted No items in this category.
+      aside.menu__summary
+        .summary
+          .summary__head
+            h3 Your order
+            span.summary__count #{cart.count} items
+          if cart.lines.length
+            ul.summary__lines
+              each l in cart.lines
+                li
+                  span #{l.qty} × #{l.name}
+                  span= money(l.line)
+            .summary__totals
+              .row
+                span Subtotal
+                span= money(cart.subtotal)
+              .row.row--total
+                span Total
+                span= money(cart.subtotal)
+            a.btn.btn--primary.btn--block(href="/cart") View cart
+          else
+            p.muted Your cart is empty.
+            a.btn.btn--primary.btn--block(href="/menu") Browse menu

@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  .page.page--narrow
+    h1.h1 Your orders
+    if orders.length
+      .orderlist
+        each o in orders
+          a.ordercard(href=`/orders/${o.order_ref}`)
+            .ordercard__main
+              strong Order ##{o.order_ref}
+              span.muted.small #{o.outlet} · #{o.item_count} items · #{o.pickup_slot}
+            .ordercard__right
+              span.statusbadge(class=`statusbadge--${o.status}`)= o.status
+              span.price= money(o.total)
+    else
+      .empty
+        p You have no orders yet.
+        a.btn.btn--primary(href="/menu") Browse the menu

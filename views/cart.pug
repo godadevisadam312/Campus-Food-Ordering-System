@@ -1,0 +1,52 @@
+extends layout
+
+include partials/_steps
+
+block content
+  .page.page--narrow
+    +steps(1)
+    h1.h1 Your cart
+    p.muted Main Campus Café · #{cart.count} items
+    .cols
+      .cols__main
+        if cart.lines.length
+          each l in cart.lines
+            .lineitem
+              .lineitem__thumb
+              .lineitem__info
+                h3= l.name
+                p.muted.small #{money(l.unit)} each
+                a.remove(href=`/cart/remove/${l.itemId}`) Remove
+              .stepper
+                a.stepper__btn(href=`/cart/dec/${l.itemId}`) −
+                span.stepper__val= l.qty
+                a.stepper__btn(href=`/cart/inc/${l.itemId}`) +
+              .lineitem__price= money(l.line)
+          a.addmore(href="/menu") ← Add more items
+        else
+          .empty
+            p Your cart is empty.
+            a.btn.btn--primary(href="/menu") Browse the menu
+      aside.cols__side
+        .panel
+          h3.panel__title Pick-up time
+          p.muted.small Choose a collection slot that suits your timetable.
+          .slots
+            each s in slots
+              a.slot(href=`/cart/slot/${s.value}` class=(slot===s.value ? 'slot--active' : ''))
+                span.slot__time= s.label
+                span.slot__note= s.note
+        .panel
+          h3.panel__title Order summary
+          .summary__totals
+            .row
+              span Subtotal (#{cart.count} items)
+              span= money(cart.subtotal)
+            .row
+              span Service
+              span= money(0)
+            .row.row--total
+              span Total
+              span= money(cart.subtotal)
+          if cart.lines.length
+            a.btn.btn--primary.btn--block(href="/checkout") Proceed to checkout

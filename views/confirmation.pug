@@ -1,0 +1,44 @@
+extends layout
+
+block content
+  .page.page--narrow.confirm
+    .confirm__check
+      svg(viewBox="0 0 24 24" width="34" height="34")
+        path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+    h1.confirm__title Order confirmed
+    p.muted Thanks, #{firstName}. Your order has been sent to #{order.outlet}.
+    span.orderref Order ##{order.order_ref}
+
+    .panel
+      .panel__row
+        h3.panel__title Order status
+        span.muted.small Est. ready #{order.pickup_slot.replace('Today, ', '')}
+      - var steps = ['Received', 'Preparing', 'Ready for pickup']
+      .track
+        each label, i in steps
+          .tstep(class=(i < stepIndex ? 'tstep--done' : (i === stepIndex ? 'tstep--active' : '')))
+            span.tstep__dot
+              if i < stepIndex
+                svg(viewBox="0 0 24 24" width="14" height="14")
+                  path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+            span.tstep__label= label
+          if i < steps.length - 1
+            span.tstep__line(class=(i < stepIndex ? 'tstep__line--done' : ''))
+
+    .panel
+      h3.panel__title Order details
+      ul.detail
+        each it in items
+          li
+            span #{it.quantity} × #{it.name}
+            span= money(it.line_total)
+      .detail__total
+        div
+          strong Total paid
+          if payment
+            p.muted.small= payment.method === 'campus_card' ? 'Campus card balance' : (payment.method === 'card' ? 'Debit or credit card' : 'Pay at counter')
+        span.detail__amount= money(order.total)
+
+    .confirm__actions
+      a.btn.btn--primary(href=`/orders/${order.order_ref}`) Track order status
+      a.btn.btn--outline(href="/menu") Order again
