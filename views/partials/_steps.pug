@@ -1,0 +1,15 @@
+mixin steps(active)
+  - var labels = ['Cart', 'Checkout', 'Confirmation']
+  .steps
+    each label, i in labels
+      - var n = i + 1
+      .step(class=(n < active ? 'step--done' : (n === active ? 'step--active' : '')))
+        span.step__num
+          if n < active
+            svg(viewBox="0 0 24 24" width="14" height="14")
+              path(d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+          else
+            = n
+        span.step__label= label
+      if i < labels.length - 1
+        span.step__line
